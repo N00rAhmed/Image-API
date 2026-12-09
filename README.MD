@@ -19,7 +19,7 @@ RangeError: offset is out of boundsat Buffer.set at serializeBinary \lib\bson
 
 This is because the Buffer offset range has a filesize limit when uploading to mongodb. Multer is used to store the file in memory using `multer.memoryStorage()`. This allows us to use Buffer which is used to temporarily store the file in memory(RAM) and handles all the raw binary data from the file. MongoDB uses BSON(binary json) to store data and the maximum size for a single BSON document in MongoDB is 16MB. A workaround to this problem is to use <a href="https://www.mongodb.com/docs/manual/core/gridfs/">GridFS</a> instead of Multer.
 
-GridFS is a MongoDB tool used for storing and retrieving files that are larger than the BSON document size limit(16MB). This is done by seperating a large file into smaller chunks and stores each chunk as a seperate document.
+GridFS is a MongoDB tool used for storing and retrieving files that are larger than the BSON document size limit(16MB). This is done by seperating a large file into smaller chunks and stores each chunk as a seperate document(Chunking).
 
 <h3>API Links</h3>
 
